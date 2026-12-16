@@ -70,6 +70,61 @@ nav{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px;padding:15px 0}
 .retail .shop-item:nth-child(3) .shop-art{background:#f8eae4}
 .shop-art svg{display:block;width:100%;height:auto;opacity:.65;filter:saturate(.65)}
 @media(max-width:360px){.shop-mock{padding:10px}.shop-grid{gap:4px}.shop-item{font-size:10px}}
+
+/* portfolio-motion */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero > div > .eyebrow,
+.hero h1, .hero > div > p, .hero .cta, .heroaside {
+  animation: rise-in 600ms cubic-bezier(.2,.7,.2,1) both;
+}
+.hero h1 { animation-delay: 70ms; }
+.hero > div > p { animation-delay: 140ms; }
+.hero .cta { animation-delay: 200ms; }
+.heroaside { animation-delay: 220ms; }
+.case { transition: box-shadow 220ms ease, border-color 220ms ease; }
+.visual .mock, .shop-mock {
+  transition: transform 300ms cubic-bezier(.2,.7,.2,1);
+}
+.cta, .navlinks a, summary::after {
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.motion-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.motion-pending.motion-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 520ms ease, transform 520ms cubic-bezier(.2,.7,.2,1);
+}
+details[open] .detailbody { animation: detail-in 240ms ease both; }
+@media (hover: hover) and (pointer: fine) {
+  .case:hover { border-color: #afc4b2; box-shadow: 0 10px 25px #193c2b12; }
+  .case:hover .visual .mock, .case:hover .shop-mock { transform: translateY(-4px); }
+  .cta:hover { background-color: #245847; }
+}
+summary:focus-visible, .case:focus-within { border-color: #789a83; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+  }
+  .motion-pending { opacity: 1 !important; transform: none !important; }
+}
+
+
+.copy .role-label{font-size:14px;font-weight:750;color:#285347;margin:0 0 10px;line-height:1.4}
+.copy .tags{gap:6px}
+.copy .tag{font-size:12px;font-weight:650;background:#e9ede7;color:#34443e}
 </style>
 </head>
 <body>
@@ -77,26 +132,26 @@ nav{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px;padding:15px 0}
 <main class="wrap" id="top">
 <section class="hero"><div><div class="eyebrow">Product engineering · Selected work</div><h1>Engineering products<br>from idea to production.</h1><p>I’m Deepak, a senior full stack software engineer building enterprise applications, customer experiences and AI-powered services.</p><a class="cta" href="#work">Explore selected work ↓</a></div><aside class="heroaside"><div class="eyebrow">Based in India</div><p><span id="experience-years" data-start="2016-11">10+</span> years of experience across frontend, backend and cloud engineering.</p></aside></section>
 <section id="work"><div class="sectionhead"><h2>Selected projects</h2><span>01 — 07</span></div><div class="nda-note"><strong>Confidentiality</strong><br>Client work is covered by confidentiality obligations. The illustrations are original conceptual examples and do not reproduce client interfaces. Private screens and product links are unavailable for public review.</div>
-<article class="case"><div class="casegrid"><div class="copy"><span class="number">01 · COMMERCE</span><h3>Grocery e-commerce platform</h3><p>Led end-to-end delivery of an online grocery platform, from requirements elicitation through implementation and production operations.</p><div class="tags"><span class="tag">Team Lead · Senior Developer</span><span class="tag">React · Express · Redis</span><span class="tag">AWS</span></div></div>
-<div class="visual peach"><div class="shop-mock"><div class="shop-bar"><span class="shop-brand">Fresh market</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-2 13H6L4 8Zm5 0V6a3 3 0 0 1 6 0v2"/></svg></div><div class="shop-subtitle">Fresh picks</div><div class="shop-grid"><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M62 13c-12 0-18 12-23 22-7 12-18 20-18 36 0 17 16 25 34 25 20 0 37-12 37-29 0-13-11-24-15-36-4-11-7-18-15-18Z" fill="#356b40"/><path d="M62 20c-9 0-14 11-19 21-6 12-15 19-15 31 0 12 13 19 27 19 17 0 30-10 30-24 0-10-9-20-14-34-3-8-5-13-9-13Z" fill="#b7d47b"/><ellipse cx="56" cy="68" rx="15" ry="17" fill="#9b6036"/><ellipse cx="51" cy="63" rx="6" ry="8" fill="#b77b49"/></svg></div><span>Avocado</span></div><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="44" cy="66" rx="25" ry="24" fill="#d94e37"/><ellipse cx="78" cy="70" rx="23" ry="22" fill="#ed6347"/><path d="m44 42-4-7 8 5 9-2-6 7 6 5-12-3-10 5 4-8-8-5Z" fill="#397447"/><path d="m77 48-3-7 7 4 9-2-6 7 6 5-12-3-9 5 4-8-8-5Z" fill="#397447"/><ellipse cx="32" cy="59" rx="6" ry="9" fill="#f58265"/></svg></div><span>Tomatoes</span></div><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M40 29 49 15h28l9 14v59H40Z" fill="#e9f4f7" stroke="#87aab8" stroke-width="2"/><path d="M40 29h33l13 0-9-14H49Z" fill="#c1dce6"/><path d="M73 29h13v59H73Z" fill="#accbd9"/><path d="M40 45h33v31H40Z" fill="#4a86a4"/><path d="M49 59c5-8 12-8 16 0-4 7-12 7-16 0Z" fill="#e9f4f7"/></svg></div><span>Milk</span></div></div></div><span class="caption">Concept storefront</span></div></div>
+<article class="case"><div class="casegrid"><div class="copy"><span class="number">01 · COMMERCE</span><h3>Grocery e-commerce platform</h3><p>Led end-to-end delivery of an online grocery platform, from requirements elicitation through implementation and production operations.</p><p class="role-label">Team Lead · Senior Developer</p><div class="tags" aria-label="Technologies"><span class="tag">React</span><span class="tag">Express</span><span class="tag">Redis</span><span class="tag">AWS</span><span class="tag">MySQL</span></div></div>
+<div class="visual peach"><div class="shop-mock"><div class="shop-bar"><span class="shop-brand">Fresh market</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-2 13H6L4 8Zm5 0V6a3 3 0 0 1 6 0v2"/></svg></div><div class="shop-subtitle">Fresh picks</div><div class="shop-grid"><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M58 19c-10 2-12 14-17 23-6 10-16 15-16 29 0 14 13 22 30 22 18 0 32-10 32-25 0-12-11-19-17-29-5-9-4-20-12-20Z" fill="#a9bd82"/><path d="M58 20c-1-6 0-11 5-15" fill="none" stroke="#758066" stroke-width="3" stroke-linecap="round"/><path d="M62 15c8-8 15-7 20-5-5 7-13 9-20 5Z" fill="#809c70"/><path d="M36 67c1-7 5-12 10-17" fill="none" stroke="#ced8a7" stroke-width="4" stroke-linecap="round"/></svg></div><span>Pears</span></div><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="m49 51 7 38h15l-3-37Z" fill="#a7bf91"/><path d="m58 65-17-15m22 15 16-18" stroke="#91ad80" stroke-width="6" stroke-linecap="round"/><g fill="#82a67d"><circle cx="40" cy="44" r="16"/><circle cx="57" cy="33" r="19"/><circle cx="77" cy="40" r="17"/><circle cx="58" cy="48" r="18"/></g><g fill="#a5bd94"><circle cx="36" cy="38" r="5"/><circle cx="53" cy="25" r="6"/><circle cx="73" cy="34" r="5"/></g></svg></div><span>Broccoli</span></div><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M42 26h33l9 12v49H38V38Z" fill="#f2dfb2" stroke="#cfbd98" stroke-width="2"/><path d="m42 26 8-11h20l5 11Z" fill="#f5e9cb"/><path d="M38 45h46v32H38Z" fill="#e9c486"/><circle cx="61" cy="61" r="10" fill="#dca45b"/><path d="M60 50c2-5 6-7 10-6-2 5-6 7-10 6Z" fill="#9caf7d"/></svg></div><span>Juice</span></div></div></div><span class="caption">Concept storefront</span></div></div>
 <details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>Led end-to-end delivery of an online grocery platform, from requirements elicitation through implementation and production operations.</p></div><div><h4>My contribution</h4><p>Led the team across the full delivery lifecycle, starting with requirements elicitation. Contributed to building catalog, order processing and checkout modules using React and Express.</p></div><div><h4>Delivery</h4><p>Carried the work through deployment and production support. Used Redis caching to optimize performance and managed AWS deployments and production stability.</p></div><div><h4>Technology</h4><p>React, Express, MySQL, Redis and AWS.</p></div></div></details></article>
-<article class="case"><div class="casegrid"><div class="copy"><span class="number">02 · CUSTOMER EXPERIENCE</span><h3>Insurance customer portal</h3><p>Responsive customer-facing applications built with reusable interface components and secure API integrations.</p><div class="tags"><span class="tag">Offshore UI Team Lead</span><span class="tag">React</span><span class="tag">Remix</span><span class="tag">Redis</span><span class="tag">Valkey</span><span class="tag">Microservices</span><span class="tag">Azure</span></div></div>
+<article class="case"><div class="casegrid"><div class="copy"><span class="number">02 · CUSTOMER EXPERIENCE</span><h3>Insurance customer portal</h3><p>Responsive customer-facing applications built with reusable interface components and secure API integrations.</p><p class="role-label">Offshore UI Team Lead</p><div class="tags" aria-label="Technologies"><span class="tag">React</span><span class="tag">Remix</span><span class="tag">Redis</span><span class="tag">Valkey</span><span class="tag">Microservices</span><span class="tag">Azure</span><span class="tag">MongoDB</span></div></div>
 <div class="visual"><div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mocklabel">PORTAL</span></div><div class="mocktitle">Customer overview</div><div class="row"><div class="tile">Policy details<div class="line short"></div></div><div class="tile">Account<div class="line short"></div></div></div><div class="line"></div><div class="line short"></div><span class="pill">Policy record</span></div><span class="caption">Concept illustration</span></div></div>
-<details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>Customer portal work for Gulf and Turkey markets at Tata Consultancy Services.</p></div><div><h4>My contribution</h4><p>Led the offshore UI team and built responsive applications, reusable UI components and secure API integrations.</p></div><div><h4>Implementation decisions</h4><p>Reusable components supported consistency across screens. Responsive layouts supported customers on different screen sizes.</p></div><div><h4>Delivery and follow-through</h4><p>Worked with distributed backend and QA teams on performance and usability improvements. The platform used Azure, Redis, Valkey and microservices. Client-specific feedback and release metrics are not shared here.</p></div></div></details></article>
-<article class="case"><div class="casegrid"><div class="copy"><span class="number">03 · APPLIED AI</span><h3>Enterprise aviation chatbots</h3><p>Conversational AI backend services and department-specific prompts for a Singapore-based airline.</p><div class="tags"><span class="tag">Senior Backend Developer</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">AWS</span><span class="tag">Agentic AI</span></div></div>
+<details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>Customer portal work for Gulf and Turkey markets at Tata Consultancy Services.</p></div><div><h4>My contribution</h4><p>Led the offshore UI team and built responsive applications, reusable UI components and secure API integrations.</p></div><div><h4>Implementation decisions</h4><p>Reusable components supported consistency across screens. Responsive layouts supported customers on different screen sizes.</p></div><div><h4>Delivery and follow-through</h4><p>Worked with distributed backend and QA teams on performance and usability improvements. The platform used Azure, Redis, Valkey, MongoDB and microservices. Client-specific feedback and release metrics are not shared here.</p></div></div></details></article>
+<article class="case"><div class="casegrid"><div class="copy"><span class="number">03 · APPLIED AI</span><h3>Enterprise aviation chatbots</h3><p>Conversational AI backend services and department-specific prompts for a Singapore-based airline.</p><p class="role-label">Senior Backend Developer</p><div class="tags" aria-label="Technologies"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">AWS</span><span class="tag">Agentic AI</span><span class="tag">MySQL</span></div></div>
 <div class="visual peach"><div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mocklabel">ASSISTANT</span></div><div class="mocktitle">Conversation</div><div class="bubble user">Help me find the relevant procedure.</div><div class="bubble">I can help with department-specific information.</div></div><span class="caption">Concept illustration</span></div></div>
 <details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>An airline client uses the AI chatbot across multiple internal departments. My role on the project is through Tata Consultancy Services.</p></div><div><h4>My contribution</h4><p>Develop and maintain conversational APIs and agentic workflows, and apply prompt engineering to departmental requirements.</p></div><div><h4>Where AI fits</h4><p>Prompts shape conversational behavior for different departments. The application uses React with Node.js backend services, AWS and MySQL.</p></div><div><h4>Maintenance and review</h4><p>Maintain services and review code. Client-specific evaluation findings and adoption metrics are not shared here.</p></div></div></details></article>
-<article class="case"><div class="casegrid"><div class="copy"><span class="number">04 · WORKFORCE TOOLS</span><h3>Healthcare workforce scheduling</h3><p>Backend services and scheduling modules for a US healthcare workforce platform.</p><div class="tags"><span class="tag">Senior Developer</span><span class="tag">LoopBack</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span></div></div>
+<article class="case"><div class="casegrid"><div class="copy"><span class="number">04 · WORKFORCE TOOLS</span><h3>Healthcare workforce scheduling</h3><p>Backend services and scheduling modules for a US healthcare workforce platform.</p><p class="role-label">Senior Developer</p><div class="tags" aria-label="Technologies"><span class="tag">LoopBack</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span></div></div>
 <div class="visual blue"><div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mocklabel">SCHEDULE</span></div><div class="mocktitle">Weekly schedule</div><div class="calendar"><div class="day">Mon<b></b></div><div class="day">Tue<b></b></div><div class="day">Wed<b></b></div><div class="day">Thu<b></b></div><div class="day">Fri<b></b></div></div><div class="line"></div><div class="line short"></div></div><span class="caption">Concept illustration</span></div></div>
 <details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>Healthcare workforce scheduling and registry modules at Revyrie Global.</p></div><div><h4>My contribution</h4><p>Implemented modules and REST APIs, optimized high-volume scheduling queries and migrated services from LoopBack 3 to LoopBack 4.</p></div><div><h4>Implementation decisions</h4><p>Query optimization addressed high-volume scheduling workloads. AWS-based microservices supported the backend architecture. The platform also used WebSockets.</p></div><div><h4>Delivery and follow-through</h4><p>Contributed to the service migration and cloud architecture. Client-specific research and quantified results are not shared here.</p></div></div></details></article>
-<article class="case"><div class="casegrid"><div class="copy"><span class="number">05 · EVENT OPERATIONS</span><h3>E3 Expo credentialing platform</h3><p>A credential and access management system for a global event.</p><div class="tags"><span class="tag">Team Lead</span><span class="tag">React-Admin · NestJS · AWS</span></div></div>
+<article class="case"><div class="casegrid"><div class="copy"><span class="number">05 · EVENT OPERATIONS</span><h3>E3 Expo credentialing platform</h3><p>A credential and access management system for a global event.</p><p class="role-label">Team Lead</p><div class="tags" aria-label="Technologies"><span class="tag">React-Admin</span><span class="tag">NestJS</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span></div></div>
 <div class="visual "><div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mocklabel">WORKFLOW</span></div><div class="mocktitle">Credential administration</div><div class="row"><div class="tile">Credentials<div class="line short"></div></div><div class="tile">Access roles<div class="line short"></div></div></div><div class="line"></div><div class="line short"></div></div><span class="caption">Concept illustration</span></div></div>
-<details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>A credential and access management system for a global event.</p></div><div><h4>My contribution</h4><p>Led development of the credential and access management system.</p></div><div><h4>Delivery</h4><p>Implemented role-based authorization and administrative workflows, coordinating delivery with cross-functional and external teams.</p></div><div><h4>Technology</h4><p>React-Admin · NestJS · AWS</p></div></div></details></article>
-<article class="case"><div class="casegrid"><div class="copy"><span class="number">06 · PRODUCTION TOOLS</span><h3>Film production crew management</h3><p>Backend services for crew scheduling and assignment workflows.</p><div class="tags"><span class="tag">Senior Developer</span><span class="tag">LoopBack · AWS · PostgreSQL</span></div></div>
+<details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>A credential and access management system for a global event.</p></div><div><h4>My contribution</h4><p>Led development of the credential and access management system.</p></div><div><h4>Delivery</h4><p>Implemented role-based authorization and administrative workflows, coordinating delivery with cross-functional and external teams.</p></div><div><h4>Technology</h4><p>React-Admin · NestJS · AWS, PostgreSQL.</p></div></div></details></article>
+<article class="case"><div class="casegrid"><div class="copy"><span class="number">06 · PRODUCTION TOOLS</span><h3>Film production crew management</h3><p>Backend services for crew scheduling and assignment workflows.</p><p class="role-label">Senior Developer</p><div class="tags" aria-label="Technologies"><span class="tag">LoopBack</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span></div></div>
 <div class="visual blue"><div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mocklabel">WORKFLOW</span></div><div class="mocktitle">Crew assignments</div><div class="row"><div class="tile">Scheduling<div class="line short"></div></div><div class="tile">Assignments<div class="line short"></div></div></div><div class="line"></div><div class="line short"></div></div><span class="caption">Concept illustration</span></div></div>
 <details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>Backend services for crew scheduling and assignment workflows.</p></div><div><h4>My contribution</h4><p>Developed backend services and APIs for scheduling and crew assignments.</p></div><div><h4>Delivery</h4><p>Handled cloud deployments and supported reliability for real-time scheduling operations.</p></div><div><h4>Technology</h4><p>LoopBack · AWS · PostgreSQL</p></div></div></details></article>
-<article class="case"><div class="casegrid"><div class="copy"><span class="number">07 · COMMERCE</span><h3>Specialty retail Shopify store</h3><p>Storefront UI customization and purchase workflow improvements for a US retailer.</p><div class="tags"><span class="tag">Developer</span><span class="tag">React · Shopify</span></div></div>
-<div class="visual retail"><div class="shop-mock"><div class="shop-bar"><span class="shop-brand">Retail shop</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-2 13H6L4 8Zm5 0V6a3 3 0 0 1 6 0v2"/></svg></div><div class="shop-subtitle">Freshly baked</div><div class="shop-grid"><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="m35 54 7 35q18 8 36 0l7-35Z" fill="#ae795b" stroke="#8c5e46" stroke-width="2"/><path d="m43 60 5 26m8-26 2 29m9-29-1 29m10-29-4 26" stroke="#d4a083" stroke-width="2"/><path d="M29 54c-1-9 5-14 14-16-2-8 5-14 15-16 4-2 7-6 9-12 7 9 12 16 8 23 11 2 19 8 18 17-1 8-14 12-33 12-17 0-30-2-31-8Z" fill="#f0c6b1" stroke="#d5a58e" stroke-width="2"/><circle cx="67" cy="17" r="7" fill="#b94c43"/></svg></div><span>Cupcake</span></div></div></div><span class="caption">Concept storefront</span></div></div>
+<article class="case"><div class="casegrid"><div class="copy"><span class="number">07 · COMMERCE</span><h3>Specialty retail Shopify store</h3><p>Storefront UI customization and purchase workflow improvements for a US retailer.</p><p class="role-label">Developer</p><div class="tags" aria-label="Technologies"><span class="tag">React</span><span class="tag">Shopify</span></div></div>
+<div class="visual retail"><div class="shop-mock"><div class="shop-bar"><span class="shop-brand">Retail shop</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-2 13H6L4 8Zm5 0V6a3 3 0 0 1 6 0v2"/></svg></div><div class="shop-subtitle">Freshly baked</div><div class="shop-grid"><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><g><path d="M23 58c1-14 12-22 27-22s26 8 27 22Z" fill="#d7a99d"/><path d="M23 58h54v7H23Z" fill="#f0d6c8"/><path d="M23 65h54c-2 11-13 17-27 17S26 76 23 65Z" fill="#d7a99d"/></g><g><path d="M59 75c1-12 11-19 23-19s22 7 23 19Z" fill="#c0b5d1"/><path d="M59 75h46v6H59Z" fill="#eee0dd"/><path d="M59 81h46c-3 9-12 14-23 14S62 90 59 81Z" fill="#c0b5d1"/></g></svg></div><span>Macarons</span></div><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="m19 57 63-26 21 30-59 24Z" fill="#e9d4a8"/><path d="m19 57 25 14 59-20v15L44 88 19 70Z" fill="#d6b787"/><path d="m19 55 63-24 21 20-59 21Z" fill="#f1dfbf"/><g fill="#c98c83"><circle cx="53" cy="51" r="7"/><circle cx="71" cy="43" r="7"/><circle cx="80" cy="54" r="6"/></g></svg></div><span>Tart</span></div><div class="shop-item"><div class="shop-art"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M77 43h10c18 0 18 25 0 27H76" fill="none" stroke="#b8a796" stroke-width="6"/><path d="M28 40h52l-5 33c-2 10-11 15-22 15S34 83 33 73Z" fill="#d4c5b4"/><ellipse cx="54" cy="41" rx="26" ry="7" fill="#a98d75"/><path d="M47 28c-5-6 5-9 1-16m13 16c-5-6 5-9 1-16" fill="none" stroke="#c7b7a5" stroke-width="3" stroke-linecap="round"/></svg></div><span>Coffee</span></div></div></div><span class="caption">Concept storefront</span></div></div>
 <details class="detail"><summary>Read project walkthrough</summary><div class="detailbody"><div><h4>Context</h4><p>Storefront UI customization and purchase workflow improvements for a US retailer.</p></div><div><h4>My contribution</h4><p>Customized the storefront UI and contributed frontend enhancements.</p></div><div><h4>Delivery</h4><p>Improved purchase workflows through frontend changes and integrations.</p></div><div><h4>Technology</h4><p>React · Shopify</p></div></div></details></article>
 </section>
 <section class="about" id="about"><h2>About me</h2><p>I work across Node.js, TypeScript, React and AWS, with experience in technical leadership, API development and production systems. I’m based in Thiruvananthapuram, India.</p><div class="contact"><a href="mailto:deepak.av.raveendran@gmail.com">Email me ↗</a><a href="https://linkedin.com/in/deepakraveendran/">LinkedIn ↗</a></div></section>
@@ -119,4 +174,32 @@ nav{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px;padding:15px 0}
   if (Number.isFinite(years) && years >= 0) experience.textContent = years + '+';
 })();
 </script>
+
+<script>
+/* portfolio-motion */
+(function () {
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('motion-visible');
+        observer.unobserve(entry.target);
+        entry.target.addEventListener('transitionend', function cleanup(event) {
+          if (event.propertyName !== 'opacity') return;
+          entry.target.classList.remove('motion-pending', 'motion-visible');
+          entry.target.removeEventListener('transitionend', cleanup);
+        });
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.case, .certifications').forEach(function (element) {
+    if (element.getBoundingClientRect().top > window.innerHeight) {
+      element.classList.add('motion-pending');
+      observer.observe(element);
+    }
+  });
+})();
+</script>
+
 </body></html>
